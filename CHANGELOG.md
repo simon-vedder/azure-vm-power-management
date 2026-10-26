@@ -3,6 +3,15 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
+## [Unreleased]
+
+### Verified
+
+- **Through a daylight saving change, untouched.** On Sunday 25 October the soak deployment's start
+  moved from 05:53 to 06:53 UTC and its deallocate from 06:53 to 07:53, as
+  `Show-VmPowerScheduleCalendar` had predicted, with nothing changed since 0.1.6-preview. Zero
+  warnings, `soak-excluded` never touched, all 720 retained jobs Completed.
+
 ## [0.1.6-preview] - 2026-09-15
 
 Two full days on its own schedule, and the other geometry problem.

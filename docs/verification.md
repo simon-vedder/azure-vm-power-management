@@ -276,13 +276,28 @@ A third observation is recorded rather than fixed: consecutive runs were 59 minu
 apart. A dwell that is an exact multiple of the trigger interval is therefore decided by trigger
 jitter — see [KNOWN-ISSUES](../KNOWN-ISSUES.md).
 
+## 2026-10-26 — through a daylight saving change, untouched
+
+`soak-office` on `soak-window-ch` (07:00-08:30 `W. Europe Standard Time`, dwell 30, grace 120),
+module 0.1.6-preview, runbook from `main`, nothing changed since 2026-09-15. Clocks in Zurich went
+back on Sunday 25 October. The job history either side of it:
+
+| Day (UTC) | 04:53 | 05:53 | 06:53 | 07:53 |
+|---|---|---|---|---|
+| 21-24 Oct | MatchesSchedule | **Start** | **Deallocate** | MatchesSchedule |
+| 25 Oct (change) | MatchesSchedule | MatchesSchedule | **Start** | **Deallocate** |
+| 26 Oct | MatchesSchedule | MatchesSchedule | **Start** | **Deallocate** |
+
+The start moved from 05:53 to 06:53 UTC and the deallocate from 06:53 to 07:53 on the day of the
+change, exactly as `Show-VmPowerScheduleCalendar` predicted six weeks earlier, with nobody touching
+anything. Every run in that stretch read zero warnings. `soak-excluded`, the control machine with
+the exclusion tag, read `Excluded` on every run and never left `deallocated`.
+
+All 720 jobs Automation still holds (its 30 day retention, 2026-09-26 onwards) are `Completed`.
+Both machines were deallocated when this was read.
+
 ## What is still unproved
 
 - No estate large enough to page Resource Graph has been seen.
-- Nothing has run through a daylight saving change. The next is Sunday 25 October, and the soak
-  deployment stays up for it - on a schedule that can see it. Its first window was in UTC, which
-  has no change to show; since 2026-09-15 `soak-office` runs `soak-window-ch`, 07:00-08:30 in
-  `W. Europe Standard Time`. That is 05:00-06:30 UTC today and 06:00-07:30 UTC from the 25th, so
-  the start job has to move from 05:53 to 06:53 and the deallocate from 06:53 to 07:53 in the job
-  history, on the day, without anyone touching anything. `Show-VmPowerScheduleCalendar` already
-  predicts exactly that; the job history is the proof.
+- A spring change (clocks forward, an hour that does not exist) has not been watched live; the
+  autumn one has, above. The next is Sunday 28 March 2027.
